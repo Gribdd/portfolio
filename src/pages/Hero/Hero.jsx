@@ -44,30 +44,24 @@ const GridBackground = () => {
 
 export default function Hero() {
   const words = [
-    "Loves learning design patterns",
-    "Frequent visitor of Microsoft Docs",
-    "Learning JWT authentication",
+    "Technical Lead",
+    "Full-Stack .NET + React Engineer",
+    "GraphQL, Neo4j & PostgreSQL",
+    "Kubernetes & CI/CD",
   ];
 
   const [code] = useState(`
-    const profile = {
-    name: 'Allen Joseph Lozada',
-    title: '.NET Developer | Software Developer',
-    skills: [   
-        'C#', 'Python', 'MySQL', 'SQLite',
-        'SQL Server', 'Flask', '.NET', 'ASP.NET',
-        'Git', 'GitHub', 'Linux'
-    ],
-    hardWorker: true,
-    quickLearner: true,
-    problemSolver: true,
-    hireable: function() {
-        return (
-            this.hardWorker &&
-            this.problemSolver &&
-            this.skills.length >= 5 &&
-        );
-    }
+const profile = {
+  name: 'Allen Joseph Lozada',
+  title: 'Technical Lead | Full-Stack .NET Engineer',
+  backend: ['C#', '.NET 10', 'GraphQL', 'gRPC'],
+  frontend: ['React', 'TypeScript', 'Apollo'],
+  data: ['PostgreSQL', 'Neo4j', 'Redis', 'Kafka'],
+  devops: ['Docker', 'Kubernetes', 'Helm', 'GitLab CI'],
+  shipsToProduction: true,
+  hireable() {
+    return this.shipsToProduction;
+  },
 };
   `);
 
@@ -216,9 +210,10 @@ export default function Hero() {
 
               <div className="relative mb-8 sm:mb-10 max-w-2xl">
                 <p className="text-base sm:text-xl text-gray-300/95 leading-relaxed">
-                  I am 23 year-old Computer Engineer, and I have been
-                  programming for more than 5 years. I've been building
-                  applications with .NET and Python.
+                  Technical Lead and full-stack engineer. I build and run
+                  production SaaS from start to finish: .NET GraphQL services,
+                  React frontends, Neo4j and PostgreSQL data, and Kubernetes
+                  deployments.
                 </p>
               </div>
 
@@ -276,7 +271,7 @@ export default function Hero() {
               <div className="hidden lg:block absolute left-[5.5rem] top-[2.3rem] animate-float-slow">
                 <div className="px-4 py-2 rounded-lg bg-purple-500/10 backdrop-blur-sm border border-purple-500/20 text-purple-400">
                   <i className="fas fa-wand-magic-sparkles"></i>
-                  &nbsp;&nbsp;Maintanable
+                  &nbsp;&nbsp;Maintainable
                 </div>
               </div>
               <div className="hidden lg:block absolute right-10 top-20 animate-float">

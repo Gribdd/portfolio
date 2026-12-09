@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Allen Joseph Lozada - Resume</title>
+<style>
+  @page { size: Letter; margin: 0.4in 0.5in; }
+  * { box-sizing: border-box; }
+  body { font-family: Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size: 10.2pt; line-height: 1.18; color: #000; margin: 0; }
+  h1 { font-size: 13pt; text-align: center; margin: 0 0 3px; font-weight: 700; }
+  .contact { text-align: center; border-top: 1.4px solid #000; padding-top: 3px; margin-bottom: 2px; font-size: 9.4pt; }
+  .contact a { color: #0563C1; }
+  .contact a.plain { color: #000; }
+  h2 { font-size: 11pt; font-weight: 700; margin: 6px 0 3px; padding-bottom: 1px; border-bottom: 1.4px solid #000; }
+  .row { display: flex; justify-content: space-between; gap: 12px; }
+  .row .r { white-space: nowrap; }
+  .entry { margin: 0 0 4px 7px; }
+  .entry .b { font-weight: 700; }
+  .sub { margin: 3px 0 0 0; }
+  .sub .row { font-weight: 700; }
+  .sub .row .r { font-weight: 400; }
+  ul { margin: 1px 0 0 0; padding-left: 22px; }
+  li { margin: 0; }
+  .summary { margin: 0 0 0 7px; }
+  .skills { margin-left: 7px; display: grid; grid-template-columns: 1fr; row-gap: 1px; }
+</style>
+</head>
+<body>
+<h1>Allen Joseph Lozada</h1>
+<div class="contact">
+  <a class="plain" href="mailto:allenlozada24@gmail.com">allenlozada24@gmail.com</a> &bull; (+63) 991 488 1718 &bull;
+  <a href="https://github.com/Gribdd">github.com/Gribdd</a> &bull;
+  <a href="https://www.linkedin.com/in/allen-lozada/">linkedin.com/in/allen-lozada</a> &bull;
+  <a href="https://allen-portfolio-neon.vercel.app">allen-portfolio-neon.vercel.app</a>
+</div>
+
+<h2>Summary</h2>
+<p class="summary">Technical Lead and full-stack .NET + React engineer. I build and run production SaaS from start to finish: GraphQL services in C#,
+React/TypeScript frontends, Neo4j and PostgreSQL data, and Kubernetes releases. Since September 2025 I have led three client platforms
+through 2,900+ commits.</p>
+
+<h2>Skills</h2>
+<div class="skills">
+  <div><b>Languages:</b> C#, TypeScript, JavaScript, SQL, Cypher, Python</div>
+  <div><b>Backend:</b> .NET 10, ASP.NET Core, HotChocolate GraphQL (federation), EF Core, gRPC, Hangfire, Kafka, MCP servers</div>
+  <div><b>Frontend:</b> React 19, Vite, Apollo Client, Redux Toolkit, Tailwind CSS, Radix UI</div>
+  <div><b>Data &amp; DevOps:</b> PostgreSQL, Neo4j, Redis, SQL Server, Docker, Kubernetes, Helm, GitLab CI/CD, Seq, OpenTelemetry</div>
+  <div><b>Testing &amp; Tools:</b> Playwright (E2E), Postman, Git, Claude Code (AI-assisted development)</div>
+</div>
+
+<h2>Experience</h2>
+<div class="entry">
+  <div class="row"><span class="b">First Code Solution</span><span class="r">Cebu City, Philippines</span></div>
+  <div class="row"><span>Technical Lead</span><span class="r">September 2025 &ndash; Present</span></div>
+
+  <div class="sub">
+    <div class="row"><span>Property-Management SaaS (multifamily, client confidential)</span><span class="r">March 2026 &ndash; Present</span></div>
+    <ul>
+      <li>Lead engineer across 10 repositories (API, auth, gateway, notifications, React web, Helm); shipped 400+ tickets in 9 months.</li>
+      <li>Built the .NET 10 HotChocolate GraphQL API on Neo4j and PostgreSQL, with Hangfire jobs, gRPC and test-backed role-based access.</li>
+      <li>Built scheduled AppFolio and Yardi syncs, and migrated the client's legacy no-code data to the new platform for go-live.</li>
+      <li>Run every QA &rarr; stage &rarr; production release on Kubernetes (Helm, GitLab CI, feature flags), gated by Playwright E2E regression.</li>
+      <li>Built an MCP server giving staff role-filtered, audited access to the platform through AI assistants.</li>
+    </ul>
+  </div>
+
+  <div class="sub">
+    <div class="row"><span>B2B E-commerce Platform (client confidential)</span><span class="r">September 2025 &ndash; March 2026</span></div>
+    <ul>
+      <li>Built federated GraphQL services for storefront and admin (products, cart, orders, pricing tiers, tax exemptions, credit applications) on Neo4j and PostgreSQL; 700+ commits.</li>
+      <li>Built integrations: two-way QuickBooks Desktop inventory sync, GoHighLevel CRM over Kafka and gRPC, MxMerchant payments, email.</li>
+      <li>Extended the auth service and a shared authorization NuGet package for consistent roles and permissions.</li>
+    </ul>
+  </div>
+
+  <div class="sub">
+    <div class="row"><span>Accounting Management System (Hebrew-language, client confidential)</span><span class="r">March 2026</span></div>
+    <ul>
+      <li>Built a .NET 10 GraphQL backend (Clean Architecture, EF Core, PostgreSQL) and React 19 + TypeScript frontend with group-based roles.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="entry">
+  <div class="row"><span class="b">Arsene Software Solutions</span><span class="r">Cebu City, Philippines</span></div>
+  <div class="row"><span>Software Developer Intern</span><span class="r">February 2025 &ndash; May 2025</span></div>
+  <ul>
+    <li>Built the EBISX point-of-sale system (.NET MAUI, ASP.NET Web API, MySQL) with offline SQLite storage and online sync.</li>
+    <li>Built sales, inventory, employee time tracking and receipts; containerized with Docker.</li>
+  </ul>
+</div>
+
+<h2>Projects</h2>
+<div class="entry">
+  <div class="row"><span class="b">Vision-based Intelligent Fish Analysis: Research Project</span><span class="r">January 2025 &ndash; May 2025</span></div>
+  <ul><li>Co-built a YOLOv8 system that grades fish freshness from eye and gill images, with a Flask live-monitoring dashboard.</li></ul>
+</div>
+<div class="entry">
+  <div class="row"><span class="b">WinWin Cinema: Desktop App and API</span><span class="r">October 2023 &ndash; April 2025</span></div>
+  <ul><li>.NET MAUI ticketing app with seat selection and payments, backed by ASP.NET Web API, SQL Server and Docker.</li></ul>
+</div>
+
+<h2>Education</h2>
+<div class="entry">
+  <div class="row"><span class="b">University of San Jose-Recoletos (USJ-R)</span><span class="r">Cebu City, Philippines</span></div>
+  <div class="row"><span>Bachelor of Science in Computer Engineering</span><span class="r">May 2025</span></div>
+  <ul>
+    <li>Champion, Python Coding Division (2022) &bull; President, Engineering Mathematical Society (2021&ndash;2022)</li>
+  </ul>
+</div>
+</body>
+</html>

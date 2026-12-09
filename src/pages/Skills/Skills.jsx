@@ -1,29 +1,30 @@
 import React from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import {
-  FaGithub,
-  FaPython,
-  FaDocker,
-  FaGitAlt,
-  FaFigma,
-} from "react-icons/fa";
+import { FaGitAlt, FaDocker } from "react-icons/fa";
 import {
   SiDotnet,
-  SiVercel,
-  SiFlask,
-  SiSqlite,
+  SiReact,
+  SiTypescript,
+  SiJavascript,
+  SiGraphql,
+  SiApollographql,
+  SiRedux,
+  SiTailwindcss,
+  SiVite,
+  SiPostgresql,
+  SiRedis,
+  SiApachekafka,
+  SiKubernetes,
+  SiHelm,
+  SiGitlab,
+  SiOpentelemetry,
+  SiClaude,
   SiPostman,
 } from "react-icons/si";
-import {  TbBrandCSharp, TbBrandMysql } from "react-icons/tb";
+import { TbBrandCSharp } from "react-icons/tb";
 import { DiMsqlServer } from "react-icons/di";
-import {
-  Layers,
-  Layout,
-  Cpu,
-  Cloud,
-  Network,
-} from "lucide-react";
+import { Share2, Network, Workflow, TestTube2, Briefcase } from "lucide-react";
 
 // ---------------- SkillCard ----------------
 const SkillCard = ({ icon: Icon, title, skills, color }) => (
@@ -96,98 +97,82 @@ const ExperienceCard = ({
 const SkillsAndExperienceSection = () => {
   const skillCategories = [
     {
-      color: "text-blue-400",
+      title: "Languages",
       skills: [
-        {
-          name: "C#",
-          icon: <TbBrandCSharp className="w-4 h-4 text-[#8b449c]" />,
-        },
-        {
-          name: "Python",
-          icon: <FaPython className="w-4 h-4 text-[#3776AB]" />,
-        },
+        { name: "C#", icon: <TbBrandCSharp className="w-4 h-4 text-[#8b449c]" /> },
+        { name: "TypeScript", icon: <SiTypescript className="w-4 h-4 text-[#3178C6]" /> },
+        { name: "JavaScript", icon: <SiJavascript className="w-4 h-4 text-[#F7DF1E]" /> },
       ],
     },
     {
-      color: "text-green-400",
+      title: "Backend",
       skills: [
-        {
-          name: "MySQL",
-          icon: <TbBrandMysql className="w-4 h-4 text-[#1a6997]" />,
-        },
-        {
-          name: "SQL Server",
-          icon: <DiMsqlServer className="w-4 h-4 text-[#F24E1E]" />,
-        },
-        {
-          name: "SQLite",
-          icon: <SiSqlite className="w-4 h-4 text-[#4faade]" />,
-        },
+        { name: ".NET 10 / ASP.NET Core", icon: <SiDotnet className="w-4 h-4 text-[#512BD4]" /> },
+        { name: "GraphQL (HotChocolate)", icon: <SiGraphql className="w-4 h-4 text-[#E10098]" /> },
+        { name: "gRPC", icon: <Network className="w-4 h-4 text-[#4DB6AC]" /> },
+        { name: "Hangfire Jobs", icon: <Workflow className="w-4 h-4 text-[#60A5FA]" /> },
       ],
     },
     {
-      icon: Layout,
-      title: "UI/UX Design",
-      color: "text-purple-400",
+      title: "Frontend",
       skills: [
-        { name: "Figma", icon: <FaFigma className="w-4 h-4 text-[#F24E1E]" /> },
+        { name: "React", icon: <SiReact className="w-4 h-4 text-[#61DAFB]" /> },
+        { name: "Apollo Client", icon: <SiApollographql className="w-4 h-4 text-white" /> },
+        { name: "Redux Toolkit", icon: <SiRedux className="w-4 h-4 text-[#764ABC]" /> },
+        { name: "Tailwind CSS", icon: <SiTailwindcss className="w-4 h-4 text-[#06B6D4]" /> },
+        { name: "Vite", icon: <SiVite className="w-4 h-4 text-[#BD34FE]" /> },
       ],
     },
     {
-      icon: Cloud,
-      title: "Cloud & DevOps",
-      color: "text-orange-400",
+      title: "Data",
       skills: [
-        {
-          name: "Docker",
-          icon: <FaDocker className="w-4 h-4 text-[#2496ED]" />,
-        },
+        { name: "PostgreSQL", icon: <SiPostgresql className="w-4 h-4 text-[#4169E1]" /> },
+        { name: "Neo4j", icon: <Share2 className="w-4 h-4 text-[#4581C3]" /> },
+        { name: "Redis", icon: <SiRedis className="w-4 h-4 text-[#DC382D]" /> },
+        { name: "Kafka", icon: <SiApachekafka className="w-4 h-4 text-white" /> },
+        { name: "SQL Server", icon: <DiMsqlServer className="w-4 h-4 text-[#F24E1E]" /> },
+      ],
+    },
+    {
+      title: "DevOps",
+      skills: [
+        { name: "Docker", icon: <FaDocker className="w-4 h-4 text-[#2496ED]" /> },
+        { name: "Kubernetes", icon: <SiKubernetes className="w-4 h-4 text-[#326CE5]" /> },
+        { name: "Helm", icon: <SiHelm className="w-4 h-4 text-[#0F1689]" /> },
+        { name: "GitLab CI/CD", icon: <SiGitlab className="w-4 h-4 text-[#FC6D26]" /> },
+        { name: "OpenTelemetry", icon: <SiOpentelemetry className="w-4 h-4 text-[#F5A800]" /> },
         { name: "Git", icon: <FaGitAlt className="w-4 h-4 text-[#F05032]" /> },
-        {
-          name: "GitHub",
-          icon: <FaGithub className="w-4 h-4 text-[#fdfdfd]" />,
-        },
       ],
     },
     {
-      icon: Cpu,
-      title: "Tools & Technologies",
-      color: "text-pink-400",
+      title: "Testing & AI",
       skills: [
-        { name: "Vercel", icon: <SiVercel className="w-4 h-4 text-white" /> },
-        {
-          name: "Postman",
-          icon: <SiPostman className="w-4 h-4 text-[#FF6C37]" />,
-        },
-      ],
-    },
-    {
-      icon: Layers,
-      title: "Frameworks & Libraries",
-      color: "text-green-400",
-      skills: [
-        { name: ".NET", icon: <SiDotnet className="w-4 h-4 text-[#512BD4]" /> },
-        {
-          name: ".NET MAUI",
-          icon: <SiDotnet className="w-4 h-4 text-[#512BD4]" />,
-        },
-        {
-          name: "ASP.NET Web API",
-          icon: <SiDotnet className="w-4 h-4 text-[#512BD4]" />,
-        },
-        { name: "Flask", icon: <SiFlask className="w-4 h-4 text-white" /> },
+        { name: "Playwright", icon: <TestTube2 className="w-4 h-4 text-[#2EAD33]" /> },
+        { name: "Postman", icon: <SiPostman className="w-4 h-4 text-[#FF6C37]" /> },
+        { name: "Claude Code / MCP", icon: <SiClaude className="w-4 h-4 text-[#D97757]" /> },
       ],
     },
   ];
 
-  const experience = {
-    icon: Network,
-    title: "Software Developer Intern",
-    company: "Arsene Software Solutions",
-    period: "Feb 2025 - May 2025",
-    description: `Developed Ebisx, a point-of-sale (POS) application built with .NET MAUI, 
-    ASP.NET Core Web API, MySQL, and SQLite.`,
-  };
+  const experiences = [
+    {
+      icon: Briefcase,
+      title: "Technical Lead",
+      company: "First Code Solution",
+      period: "Sep 2025 - Present",
+      description: `Lead engineer on three client platforms: a property-management SaaS,
+      a B2B e-commerce platform and an accounting system. I own the .NET GraphQL services,
+      React frontends, third-party integrations and Kubernetes releases from QA to production.`,
+    },
+    {
+      icon: Network,
+      title: "Software Developer Intern",
+      company: "Arsene Software Solutions",
+      period: "Feb 2025 - May 2025",
+      description: `Developed Ebisx, a point-of-sale (POS) application built with .NET MAUI,
+      ASP.NET Core Web API, MySQL, and SQLite.`,
+    },
+  ];
 
   return (
     <main className="pt-20 text-white bg-[rgb(4,8,26)] relative">
@@ -217,9 +202,13 @@ const SkillsAndExperienceSection = () => {
           </div>
 
           {/* Right column: Experience */}
-          <div className="lg:col-span-1 lex flex-col">
+          <div className="lg:col-span-1 flex flex-col">
             <h2 className="text-3xl font-bold mb-6">Experience</h2>
-            <ExperienceCard {...experience} />
+            <div className="flex flex-col gap-6">
+              {experiences.map((exp) => (
+                <ExperienceCard key={exp.company} {...exp} />
+              ))}
+            </div>
           </div>
         </div>
       </section>

@@ -3,6 +3,55 @@ import { motion } from "framer-motion";
 
 const projects = [
   {
+    title: "Property-Management SaaS (Client)",
+    description:
+      "Technical lead on a production platform for multifamily properties, spread across 10 services. It runs a .NET 10 GraphQL API on Neo4j and PostgreSQL, with gRPC auth, a YARP gateway and transactional email. Syncs with AppFolio and Yardi, migrated the client's legacy data, and ships to Kubernetes with Helm and GitLab CI. Includes an MCP server for AI-assisted operations.",
+    color: "#22d3ee",
+    technologies: [
+      "C#",
+      ".NET 10",
+      "HotChocolate GraphQL",
+      "Neo4j",
+      "PostgreSQL",
+      "React",
+      "TypeScript",
+      "Kubernetes",
+      "Helm",
+      "Playwright",
+    ],
+  },
+  {
+    title: "B2B E-commerce Platform (Client)",
+    description:
+      "Federated GraphQL services for a storefront and admin: products, cart, orders, pricing tiers, tax exemptions and credit applications. Integrations include two-way QuickBooks Desktop sync, GoHighLevel CRM over Kafka and gRPC, and MxMerchant payments.",
+    color: "#a78bfa",
+    technologies: [
+      "C#",
+      ".NET 9",
+      "GraphQL Federation",
+      "Neo4j",
+      "PostgreSQL",
+      "Redis",
+      "Kafka",
+      "gRPC",
+    ],
+  },
+  {
+    title: "Accounting Management System (Client)",
+    description:
+      "Accounting system in Hebrew. The .NET 10 GraphQL backend uses Clean Architecture, EF Core and PostgreSQL, with report generation. The React 19 frontend handles group-based roles and permissions.",
+    color: "#34d399",
+    technologies: [
+      "C#",
+      ".NET 10",
+      "GraphQL",
+      "PostgreSQL",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS",
+    ],
+  },
+  {
     title: "EBISX POS System",
     description:
       "A point-of-sale system designed and developed during my internship at Arsene Software Solutions",
@@ -75,8 +124,10 @@ export default function Projects() {
               >
                 {/* Image */}
                 <div className="w-full h-40 bg-gray-800 flex items-center justify-center">
+                  {project.image ? (
                   <img
                     src={project.image}
+                    alt={project.title}
                     className="h-full w-full object-cover"
                     onError={(e) => {
                       e.currentTarget.src = "";
@@ -84,6 +135,16 @@ export default function Projects() {
                         "h-full w-full bg-gray-800 flex items-center justify-center text-gray-400 text-sm";
                     }}
                   />
+                  ) : (
+                    <div
+                      className="h-full w-full flex items-center justify-center px-6 text-center text-lg font-semibold text-white/90"
+                      style={{
+                        background: `linear-gradient(135deg, ${project.color}33, #0f172a 70%)`,
+                      }}
+                    >
+                      {project.title.replace(" (Client)", "")}
+                    </div>
+                  )}
                 </div>
 
                 <div className="p-6 flex flex-col flex-1">
