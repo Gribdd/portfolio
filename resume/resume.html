@@ -6,7 +6,7 @@
 <style>
   @page { size: Letter; margin: 0.4in 0.5in; }
   * { box-sizing: border-box; }
-  body { font-family: Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size: 10.2pt; line-height: 1.18; color: #000; margin: 0; }
+  body { font-family: Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size: 10.2pt; line-height: 1.18; color: #000; margin: 0; font-variant-ligatures: none; }
   h1 { font-size: 13pt; text-align: center; margin: 0 0 3px; font-weight: 700; }
   .contact { text-align: center; border-top: 1.4px solid #000; padding-top: 3px; margin-bottom: 2px; font-size: 9.4pt; }
   .contact a { color: #0563C1; }
@@ -35,48 +35,50 @@
 </div>
 
 <h2>Summary</h2>
-<p class="summary">Technical Lead and full-stack .NET + React engineer. I build and run production SaaS from start to finish: GraphQL services in C#,
-React/TypeScript frontends, Neo4j and PostgreSQL data, and Kubernetes releases. Since September 2025 I have led three client platforms
-through 2,900+ commits.</p>
+<p class="summary">Technical Lead who grew from backend to full-stack to leading a team of 3 in under a year. I build .NET and React products
+and run them in production on Kubernetes, from the first design to monitoring and alerting.</p>
 
 <h2>Skills</h2>
 <div class="skills">
   <div><b>Languages:</b> C#, TypeScript, JavaScript, SQL, Cypher, Python</div>
-  <div><b>Backend:</b> .NET 10, ASP.NET Core, HotChocolate GraphQL (federation), EF Core, gRPC, Hangfire, Kafka, MCP servers</div>
+  <div><b>Backend:</b> .NET 10, ASP.NET Core, GraphQL (HotChocolate, federation), EF Core, gRPC, Hangfire, Kafka, MCP servers</div>
   <div><b>Frontend:</b> React 19, Vite, Apollo Client, Redux Toolkit, Tailwind CSS, Radix UI</div>
-  <div><b>Data &amp; DevOps:</b> PostgreSQL, Neo4j, Redis, SQL Server, Docker, Kubernetes, Helm, GitLab CI/CD, Seq, OpenTelemetry</div>
-  <div><b>Testing &amp; Tools:</b> Playwright (E2E), Postman, Git, Claude Code (AI-assisted development)</div>
+  <div><b>DevOps:</b> Kubernetes, Helm, Docker, GitLab CI/CD, Prometheus, OpenTelemetry, Seq, k6 load testing</div>
+  <div><b>Data &amp; Testing:</b> PostgreSQL, Neo4j, Redis, SQL Server, Playwright (E2E), Postman</div>
 </div>
 
 <h2>Experience</h2>
 <div class="entry">
   <div class="row"><span class="b">First Code Solution</span><span class="r">Cebu City, Philippines</span></div>
-  <div class="row"><span>Technical Lead</span><span class="r">September 2025 &ndash; Present</span></div>
 
   <div class="sub">
-    <div class="row"><span>Property-Management SaaS (multifamily, client confidential)</span><span class="r">March 2026 &ndash; Present</span></div>
+    <div class="row"><span>Technical Lead</span><span class="r">July 2026 &ndash; Present</span></div>
     <ul>
-      <li>Lead engineer across 10 repositories (API, auth, gateway, notifications, React web, Helm); shipped 400+ tickets in 9 months.</li>
-      <li>Built the .NET 10 HotChocolate GraphQL API on Neo4j and PostgreSQL, with Hangfire jobs, gRPC and test-backed role-based access.</li>
-      <li>Built scheduled AppFolio and Yardi syncs, and migrated the client's legacy no-code data to the new platform for go-live.</li>
-      <li>Run every QA &rarr; stage &rarr; production release on Kubernetes (Helm, GitLab CI, feature flags), gated by Playwright E2E regression.</li>
-      <li>Built an MCP server giving staff role-filtered, audited access to the platform through AI assistants.</li>
+      <li>Lead a team of 3 on a property-management SaaS (client confidential), working directly with the Project Manager.</li>
+      <li>Manage the staging and production Kubernetes clusters: Helm releases, GitLab CI/CD, autoscaling, health probes and secrets.</li>
+      <li>Led load testing and tuning that cut 95th-percentile response time from over 14 seconds to under 100 ms at 2,500 simulated users on staging; a 30-minute endurance run finished with zero failures.</li>
+      <li>Made a slow admin page about 10x faster with caching (median 5.5 s to 0.5 s) and cut database CPU use by 68% in the same load test.</li>
+      <li>Set up monitoring with OpenTelemetry and Prometheus, plus email alerts for platform health and failed data syncs.</li>
+      <li>Built a User Activity audit log that records sign-ins and every change users make, with filters, export and 90-day retention.</li>
+      <li>Built scheduled AppFolio and Yardi syncs, and moved the client's legacy data to the new platform for go-live.</li>
+      <li>Built an MCP server that gives staff role-based, audited access to the platform through AI assistants.</li>
     </ul>
   </div>
 
   <div class="sub">
-    <div class="row"><span>B2B E-commerce Platform (client confidential)</span><span class="r">September 2025 &ndash; March 2026</span></div>
+    <div class="row"><span>Full-Stack Developer</span><span class="r">January 2026 &ndash; July 2026</span></div>
     <ul>
-      <li>Built federated GraphQL services for storefront and admin (products, cart, orders, pricing tiers, tax exemptions, credit applications) on Neo4j and PostgreSQL; 700+ commits.</li>
-      <li>Built integrations: two-way QuickBooks Desktop inventory sync, GoHighLevel CRM over Kafka and gRPC, MxMerchant payments, email.</li>
-      <li>Extended the auth service and a shared authorization NuGet package for consistent roles and permissions.</li>
+      <li>Built the property-management platform's .NET 10 GraphQL API and React/TypeScript web app from its first month, including applications, reminders, dashboards and role-based access.</li>
+      <li>Built a Hebrew-language accounting system with a .NET 10 Clean Architecture backend and a React 19 frontend.</li>
+      <li>Connected a B2B e-commerce platform to QuickBooks Desktop (two-way inventory sync) and GoHighLevel CRM (Kafka, gRPC).</li>
     </ul>
   </div>
 
   <div class="sub">
-    <div class="row"><span>Accounting Management System (Hebrew-language, client confidential)</span><span class="r">March 2026</span></div>
+    <div class="row"><span>Backend Developer</span><span class="r">September 2025 &ndash; January 2026</span></div>
     <ul>
-      <li>Built a .NET 10 GraphQL backend (Clean Architecture, EF Core, PostgreSQL) and React 19 + TypeScript frontend with group-based roles.</li>
+      <li>Built federated GraphQL services for a B2B e-commerce storefront and admin: products, cart, orders, pricing tiers, tax exemptions and credit applications, on Neo4j and PostgreSQL.</li>
+      <li>Extended the login service and a shared authorization package so every service applied the same roles and permissions.</li>
     </ul>
   </div>
 </div>
@@ -104,9 +106,6 @@ through 2,900+ commits.</p>
 <div class="entry">
   <div class="row"><span class="b">University of San Jose-Recoletos (USJ-R)</span><span class="r">Cebu City, Philippines</span></div>
   <div class="row"><span>Bachelor of Science in Computer Engineering</span><span class="r">May 2025</span></div>
-  <ul>
-    <li>Champion, Python Coding Division (2022) &bull; President, Engineering Mathematical Society (2021&ndash;2022)</li>
-  </ul>
 </div>
 </body>
 </html>

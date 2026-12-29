@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Geist";
+  src: url("../assets/fonts/Geist-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("../assets/fonts/GeistMono-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --ink: 10 10 10;
+  --paper: 255 255 255;
+  --gray-50: 250 250 250;
+  --gray-100: 245 245 245;
+  --gray-200: 233 233 233;
+  --gray-300: 212 212 212;
+  --gray-400: 163 163 163;
+  --gray-500: 115 115 115;
+  --gray-600: 82 82 82;
+  --gray-700: 64 64 64;
+}
+.dark {
+  color-scheme: dark;
+  --ink: 244 244 245;
+  --paper: 12 12 15;
+  --gray-50: 24 24 27;
+  --gray-100: 30 30 34;
+  --gray-200: 42 42 48;
+  --gray-300: 58 58 66;
+  --gray-400: 138 138 146;
+  --gray-500: 160 160 168;
+  --gray-600: 184 184 192;
+  --gray-700: 206 206 212;
+}
+
+@layer base {
+  *, ::before, ::after { border-color: rgb(var(--gray-200)); }
+  html { scroll-behavior: smooth; scroll-padding-top: 1.5rem; }
+  body { @apply bg-paper font-sans text-ink antialiased; }
+  :focus-visible { outline: 2px solid rgb(var(--ink)); outline-offset: 3px; border-radius: 2px; }
+}
+
+@layer components {
+  /* 224px sidebar + 704px column, centred as one block */
+  .site-nav { left: max(0px, calc(50% - 464px)); }
+  @media (min-width: 1024px) {
+    .site-main {
+      padding-left: calc(max(0px, 50% - 464px) + 224px);
+      padding-right: max(0px, calc(50% - 464px));
+    }
+  }
+
+  .nav-rule {
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgb(var(--gray-200)) 28%, rgb(var(--gray-200)) 72%, transparent);
+  }
+
+  .halftone {
+    background-image: radial-gradient(circle, rgb(var(--ink) / 0.9) 1px, transparent 1.6px);
+    background-size: 9px 9px;
+  }
+  .halftone-wide { background-size: 13px 13px; }
+  .mask-tr { mask-image: radial-gradient(80% 80% at 100% 0%, #000 0%, transparent 65%); }
+  .mask-bl { mask-image: radial-gradient(80% 80% at 0% 100%, #000 0%, transparent 65%); }
+  .mask-fade-x { mask-image: linear-gradient(to right, transparent, #000 30%, #000 70%, transparent); }
+
+  .intro-copy { line-height: 2.15; }
+  @media (min-width: 640px) { .intro-copy { line-height: 1.95; } }
+
+  /* Portrait slot: halftone monogram until a photo is set in content.js */
+  .profile-fade { mask-image: linear-gradient(to bottom, #000 62%, transparent 96%); }
+  .monogram {
+    background-image: radial-gradient(circle, rgb(var(--ink)) 1.55px, transparent 1.9px);
+    background-size: 4.5px 4.5px;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .deck { display: grid; justify-items: center; }
+  .deck-card {
+    grid-area: 1 / 1;
+    align-self: start;
+    position: relative;
+    transform-origin: center bottom;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s, opacity 0.35s;
+  }
+  .deck-card.is-center { z-index: 30; box-shadow: 0 26px 55px -22px rgb(10 10 10 / 0.3); }
+  .deck-card.is-center:hover { transform: translateY(-7px) scale(1.015); box-shadow: 0 34px 65px -22px rgb(10 10 10 / 0.34); }
+  .deck-card.is-left,
+  .deck-card.is-right { box-shadow: 0 16px 32px -18px rgb(10 10 10 / 0.25); cursor: pointer; }
+  .deck-card.is-left { z-index: 10; transform: translate(-40%, 14px) rotate(-16deg) scale(0.88); }
+  .deck-card.is-right { z-index: 20; transform: translate(40%, 14px) rotate(16deg) scale(0.88); }
+  .deck-card.is-left:hover { z-index: 25; transform: translate(-45%, 2px) rotate(-12deg) scale(0.92); }
+  .deck-card.is-right:hover { z-index: 25; transform: translate(45%, 2px) rotate(12deg) scale(0.92); }
+  .deck-card.is-back { z-index: 5; transform: translateY(18px) scale(0.8); opacity: 0; visibility: hidden; }
+  .deck-card.is-left::after,
+  .deck-card.is-right::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: rgb(var(--paper) / 0.4);
+    transition: background 0.35s;
+  }
+  .deck-card.is-left:hover::after,
+  .deck-card.is-right:hover::after { background: transparent; }
+
+  .reveal { animation: reveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+}
+
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(10px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after { animation: none !important; transition: none !important; }
+}
