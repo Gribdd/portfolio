@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useTheme } from "next-themes";
 import { FileText, Github, Linkedin, Mail, Menu, Monitor, Moon, Sun, X } from "lucide-react";
 import { profile } from "./content";
+import EmailLink from "./EmailLink";
 
 const external = { target: "_blank", rel: "noopener noreferrer" };
 
@@ -75,10 +76,14 @@ function NavBody({ onNavigate, onJump }) {
         <p className="mt-4 text-[12px] leading-[19.5px] text-gray-400">
           For work, collabs &amp; everything else, reach me at
         </p>
-        <a href={`mailto:${profile.email}`} className="mt-1.5 flex items-center gap-2 whitespace-nowrap font-mono text-[10.5px] leading-[19.5px] hover:opacity-60">
-          <Mail size={14} strokeWidth={1.4} className="shrink-0" aria-hidden="true" />
-          {profile.email}
-        </a>
+        <EmailLink className="mt-1.5 flex items-center gap-2 whitespace-nowrap font-mono text-[10.5px] leading-[19.5px] hover:opacity-60">
+          {(copied) => (
+            <>
+              <Mail size={14} strokeWidth={1.4} className="shrink-0" aria-hidden="true" />
+              {copied ? "Address copied" : profile.email}
+            </>
+          )}
+        </EmailLink>
       </div>
     </>
   );
