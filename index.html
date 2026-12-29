@@ -3,10 +3,18 @@
 
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Allen Lozada</title>
-  <link rel="shortcut icon" href="./src/assets/images/favicon.ico" type="image/x-icon">
+  <title>Allen Lozada — Technical Lead &amp; Full-Stack Engineer</title>
+  <meta name="description" content="Allen Lozada is a technical lead and full-stack .NET and React engineer in Cebu City, Philippines." />
+  <script>
+    // Apply the saved theme before first paint
+    (function () {
+      var t = localStorage.getItem('theme');
+      if (t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches))
+        document.documentElement.classList.add('dark');
+    })();
+  </script>
 </head>
 
 <body>
