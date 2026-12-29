@@ -5,6 +5,7 @@ import "./site/site.css";
 import Sidebar from "./site/Sidebar";
 import Projects from "./site/Projects";
 import Icon from "./site/Icon";
+import EmailLink from "./site/EmailLink";
 import { education, experience, highlights, profile, results, stack, stackPreview, stats, work } from "./site/content";
 
 const external = { target: "_blank", rel: "noopener noreferrer" };
@@ -145,10 +146,21 @@ function Stack() {
 }
 
 const contacts = [
-  { icon: Mail, title: "Email", note: "Best way to reach me", href: `mailto:${profile.email}` },
   { icon: Github, title: "GitHub", note: "@Gribdd", href: profile.github, ...external },
   { icon: Linkedin, title: "LinkedIn", note: "allen-lozada", href: profile.linkedin, ...external },
 ];
+
+function ContactTile({ icon: Glyph, title, note }) {
+  return (
+    <>
+      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border bg-paper"><Glyph size={16} strokeWidth={1.4} aria-hidden="true" /></span>
+      <span>
+        <span className="block text-[13px] font-medium leading-snug group-hover:opacity-60">{title}</span>
+        <span className="block font-mono text-[9.5px] uppercase leading-[14.25px] tracking-wider text-gray-400">{note}</span>
+      </span>
+    </>
+  );
+}
 
 export default function App() {
   return (
@@ -206,13 +218,12 @@ export default function App() {
 
           <Section id="contact" number="06" headGap="mb-7">
             <div className="flex flex-wrap gap-x-8 gap-y-5">
-              {contacts.map(({ icon: Glyph, title, note, ...link }) => (
+              <EmailLink className="group flex items-center gap-3">
+                {(copied) => <ContactTile icon={Mail} title="Email" note={copied ? "Address copied" : profile.email} />}
+              </EmailLink>
+              {contacts.map(({ icon, title, note, ...link }) => (
                 <a key={title} {...link} className="group flex items-center gap-3">
-                  <span className="grid h-9 w-9 place-items-center rounded-lg border bg-paper"><Glyph size={16} strokeWidth={1.4} aria-hidden="true" /></span>
-                  <span>
-                    <span className="block text-[13px] font-medium leading-snug group-hover:opacity-60">{title}</span>
-                    <span className="block font-mono text-[9.5px] uppercase leading-[14.25px] tracking-wider text-gray-400">{note}</span>
-                  </span>
+                  <ContactTile icon={icon} title={title} note={note} />
                 </a>
               ))}
             </div>
